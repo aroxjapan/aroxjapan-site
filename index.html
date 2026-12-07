@@ -136,16 +136,15 @@ try{const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){draw()
 const k=document.getElementById('f-kind'),h=document.getElementById('gh-hint');
 const sync=()=>h.classList.toggle('on',k.selectedIndex===0);sync();k.addEventListener('change',sync);
 document.querySelectorAll('[data-kind]').forEach(a=>a.addEventListener('click',()=>{k.value=a.dataset.kind;sync()}));
-const F='https://formsubmit.co/ajax/info.arox.japan.hd@gmail.com';
+const F={action:'https://docs.google.com/forms/d/e/1FAIpQLSencjBsWHPuc5koF8h76uePf6J3TwlLTKhP9fnb8vgOb2JI_w/formResponse',kind:'entry.1534470856',name:'entry.319972612',tel:'entry.1742727777',body:'entry.1224390899'};
 const f=document.getElementById('cform');
 f.addEventListener('submit',async ev=>{ev.preventDefault();const d=new FormData(f),err=document.getElementById('f-err'),btn=f.querySelector('button[type=submit]');
 if(!d.get('name').trim()){err.textContent='お名前を入力してください。';return}
 if(!d.get('tel').trim()&&!d.get('mail').trim()){err.textContent='電話番号かメールアドレスのどちらかを入力してください。';return}
 err.textContent='';btn.disabled=true;btn.textContent='送信しています…';
-const body={'_subject':'【AROXジャパン HP】'+d.get('kind')+'のお問い合わせ','_template':'table','_captcha':'false','ご用件':d.get('kind'),'お名前':d.get('name'),'会社名・団体名':d.get('org'),'電話番号':d.get('tel'),'メールアドレス':d.get('mail'),'お問い合わせ内容':d.get('msg')};
-if(d.get('mail'))body['_replyto']=d.get('mail');
-try{const r=await fetch(F,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0}
-catch(_){btn.disabled=false;btn.textContent='この内容で送信する';err.textContent='送信できませんでした。お手数ですが、お電話（0476-50-2642）でご連絡ください。';return}
+const L={kind:'ご用件',name:'お名前',org:'会社名・団体名',tel:'電話番号',mail:'メール',msg:'お問い合わせ内容'};const lines=['（AROXジャパン 会社ホームページからのお問い合わせ）'];for(const k in L){const v=(d.get(k)||'').trim();if(v)lines.push(L[k]+'：'+v)}
+const b=new URLSearchParams();b.append(F.kind,'【AROX HP】'+(d.get('kind')||''));b.append(F.name,d.get('name'));b.append(F.tel,d.get('tel')||'');b.append(F.body,lines.join('\n'));
+try{await fetch(F.action,{method:'POST',mode:'no-cors',body:b})}catch(_){btn.disabled=false;btn.textContent='この内容で送信する';err.textContent='送信できませんでした。お手数ですが、お電話（0476-50-2642）でご連絡ください。';return}
 f.style.display='none';const dn=document.getElementById('done');dn.style.display='block';dn.scrollIntoView({block:'center'})});
 }</script>
 </body></html>
