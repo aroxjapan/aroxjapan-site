@@ -149,3 +149,5 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}footer a{
 .plan td:first-child{width:6.5em;white-space:nowrap}
 @media(max-width:600px){.plan td:first-child{width:auto}}
 .plan .yen{white-space:normal;width:8.5em}
+
+.hpot{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
